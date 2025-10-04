@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undercover - Mr. White</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-animation"></div>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>🎭 Undercover - Mr. White</h1>
+                <p class="subtitle">Il gioco dove Samuel non sa giocare</p>
+            </div>
+        </header>
+
+        <div id="setup-screen" class="screen active">
+            <div class="setup-container">
+                <h2>⚙️ Configurazione Gioco</h2>
+                
+                <div class="config-section">
+                    <div class="input-group">
+                        <label for="player-count">
+                            <span class="label-icon">👥</span>
+                            Numero di giocatori:
+                        </label>
+                        <input type="number" id="player-count" min="4" max="20" value="6">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="word-category">
+                            <span class="label-icon">📚</span>
+                            Categoria parole:
+                        </label>
+                        <select id="word-category">
+                            <option value="random">🎲 Casuale</option>
+                            <option value="normal">📝 Normal</option>
+                            <option value="frociplus">🌈 Froci Plus</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="player-names-section">
+                    <h3>✏️ Nomi Giocatori</h3>
+                    <p class="section-description">Personalizza i nomi dei giocatori o lascia quelli predefiniti</p>
+                    <div id="player-names-list" class="player-names-grid"></div>
+                </div>
+
+                <button id="start-game" class="btn btn-primary btn-large">
+                    <span>🚀 Inizia Gioco</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Schermata di gioco -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="round-badge">
+                    <span class="round-label">Round</span>
+                    <span id="current-round" class="round-number">1</span>
+                </div>
+                <div class="game-info">
+                    <div class="info-card">
+                        <span class="info-icon">👥</span>
+                        <span class="info-text">Giocatori: <strong id="players-left">6</strong></span>
+                    </div>
+                    <button id="show-roles" class="btn btn-secondary">
+                        <span>👁️ Mostra Ruoli</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="players-container">
+                <div id="players-list" class="players-grid">
+                    <!-- I giocatori verranno generati dinamicamente -->
+                </div>
+            </div>
+
+            <div class="game-controls">
+                <button id="manual-eliminate" class="btn btn-warning">
+                    <span>⚠️ Espelli Giocatore</span>
+                </button>
+                <button id="next-round" class="btn btn-primary" disabled>
+                    <span>➡️ Prossimo Round</span>
+                </button>
+                <button id="end-game" class="btn btn-danger">
+                    <span>🛑 Termina Gioco</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Schermata risultati -->
+        <div id="results-screen" class="screen">
+            <div class="results-container">
+                <h2>🏆 Risultati Finali</h2>
+                <div id="game-results"></div>
+                <button id="new-game" class="btn btn-primary btn-large">
+                    <span>🔄 Nuovo Gioco</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Modal per visualizzazione parole -->
+        <div id="word-modal" class="modal">
+            <div class="modal-content modal-animated">
+                <span class="close">&times;</span>
+                <h3>🎯 La tua parola è:</h3>
+                <div id="player-word" class="word-display"></div>
+                <p class="word-instruction">🤫 Ricorda la tua parola e non rivelarla agli altri!</p>
+                <button id="close-word-modal" class="btn btn-primary">
+                    <span>✅ Ho capito</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Modal per espulsione manuale -->
+        <div id="eliminate-modal" class="modal">
+            <div class="modal-content modal-animated">
+                <span class="close">&times;</span>
+                <h3>⚠️ Chi vuoi espellere?</h3>
+                <p class="modal-description">Seleziona il giocatore da eliminare dopo la votazione a voce</p>
+                <div id="eliminate-options" class="vote-options"></div>
+                <button id="confirm-eliminate" class="btn btn-primary" disabled>
+                    <span>✔️ Conferma Espulsione</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Modal per risultati round -->
+        <div id="round-results-modal" class="modal">
+            <div class="modal-content modal-animated">
+                <h3>📊 Risultato Round</h3>
+                <div id="eliminated-player"></div>
+                <div id="round-summary"></div>
+                <button id="continue-game" class="btn btn-primary">
+                    <span>▶️ Continua</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="developer-credits">
+        <p>💻 Developed by <strong>Angelo Soccio</strong></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
